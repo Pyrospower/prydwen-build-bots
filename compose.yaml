@@ -1,0 +1,6 @@
+services:
+  bot:
+    build: .
+    image: pompom-builds
+    env_file: .env
+    restart: unless-stopped

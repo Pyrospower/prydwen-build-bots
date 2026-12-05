@@ -11,6 +11,22 @@ Use `/build character:aha` to see Prydwen's recommended relics, planar ornaments
 
 Redeploy whenever a command definition changes. To register commands globally, run `bun run deploy:commands global`. Each deployment replaces the app's command list for the selected scope.
 
+## Running with Docker Compose
+
+Use the same Discord app and `.env` settings described above. From the repository root, build the image and start the bot:
+
+```sh
+docker compose up -d --build
+```
+
+Register the commands on your test server when first setting up the bot or after changing a command definition:
+
+```sh
+docker compose run --rm bot src/deploy-commands.ts
+```
+
+Follow the logs with `docker compose logs -f bot`. To stop and remove the container, run `docker compose down`.
+
 ## Project structure
 
 - `src/commands/hsr/build.ts` defines the options, cooldown, and response for `/build`.
