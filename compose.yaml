@@ -1,6 +1,24 @@
+x-bot: &bot
+  build: .
+  image: build-desk-bots
+  restart: unless-stopped
+
 services:
-  bot:
-    build: .
-    image: pompom-builds
-    env_file: .env
-    restart: unless-stopped
+  star-rail:
+    <<: *bot
+    working_dir: /app/apps/star-rail
+    env_file:
+      - path: .env
+        required: false
+      - path: apps/star-rail/.env
+        required: false
+  zenless:
+    <<: *bot
+    profiles: [zenless]
+    working_dir: /app/apps/zenless
+    env_file: apps/zenless/.env
+  endfield:
+    <<: *bot
+    profiles: [endfield]
+    working_dir: /app/apps/endfield
+    env_file: apps/endfield/.env

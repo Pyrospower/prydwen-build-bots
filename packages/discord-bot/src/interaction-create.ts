@@ -1,13 +1,15 @@
 import { MessageFlags, type Interaction } from "discord.js";
-import { commands } from "../commands";
+import type { buildCommand } from "./build-command";
 
 const cooldowns = new Map<string, number>();
 
-export async function onInteraction(interaction: Interaction) {
+export async function onInteraction(
+  interaction: Interaction,
+  command: ReturnType<typeof buildCommand>,
+) {
   if (!interaction.isChatInputCommand()) return;
-  const command = commands.get(interaction.commandName);
   try {
-    if (!command) {
+    if (interaction.commandName !== command.data.name) {
       await interaction.reply({
         content: "Command unavailable.",
         flags: MessageFlags.Ephemeral,

@@ -1,0 +1,10 @@
+{
+  "name": "@build-desk/discord-bot",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@build-desk/prydwen": "workspace:*",
+    "discord.js": "^14.28.1"
+  }
+}

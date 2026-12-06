@@ -1,0 +1,9 @@
+{
+  "name": "@build-desk/prydwen",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "node-html-parser": "^9.0.12"
+  }
+}

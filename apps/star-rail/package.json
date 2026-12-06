@@ -1,0 +1,13 @@
+{
+  "name": "@build-desk/star-rail",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "bun src/index.ts",
+    "deploy:commands": "bun src/deploy-commands.ts"
+  },
+  "dependencies": {
+    "@build-desk/discord-bot": "workspace:*",
+    "@build-desk/prydwen": "workspace:*"
+  }
+}

@@ -1,37 +1,52 @@
-# Pom-Pom's Build Desk
+# Build Desk Bots
 
-Use `/build character:aha` to see Prydwen's recommended relics, planar ornaments, main stats, and endgame stat targets for Aha. For characters with special characters in their names, use the slug from the Prydwen guide URL.
+Three independent Discord bots, each with its own `/build character:…` command and Discord application. Pom-Pom's Build Desk continues to serve Honkai: Star Rail.
 
-## Getting started with Bun
+| App         | Example character | Build                                             |
+| ----------- | ----------------- | ------------------------------------------------- |
+| `star-rail` | `aha`             | Relics, ornaments, main stats and endgame targets |
+| `zenless`   | `miyabi`          | W-Engine, Drive Discs, stats and build variants   |
+| `endfield`  | `laevatain`       | Weapon, gear pieces and skill priority            |
 
-1. Run `bun install`.
-2. Copy `.env.example` to `.env`. Set `DISCORD_TOKEN` to the bot token, `CLIENT_ID` to the application ID, and `GUILD_ID` to the test server ID.
-3. Install the app on your test server with the `bot` and `applications.commands` scopes.
-4. Run `bun run deploy:commands` to register the commands on that server, then run `bun start` to connect the bot to Discord.
+Use the character slug from the game's Prydwen guide if the display name differs.
 
-Redeploy whenever a command definition changes. To register commands globally, run `bun run deploy:commands global`. Each deployment replaces the app's command list for the selected scope.
+## Configure a bot
 
-## Running with Docker Compose
+For each game you want to run, copy `.env.example` to `apps/<game>/.env`. Use a separate Discord application for each bot. Set `DISCORD_TOKEN` to its token, `CLIENT_ID` to its application ID, and `GUILD_ID` to the test server ID. Install that application on the server with the `bot` and `applications.commands` scopes.
 
-Use the same Discord app and `.env` settings described above. From the repository root, build the image and start the bot:
+**Existing Pom-Pom installations:** keep the same Discord application and token. Move your root `.env` to `apps/star-rail/.env` for local development. Compose also accepts the existing root `.env` for the Star Rail service. When upgrading an existing Compose installation, stop the former `bot` service before starting `star-rail` to avoid two processes answering the same interaction.
+
+## Docker Compose
+
+From the repository root, build and start one bot, then register its slash command in the test server:
 
 ```sh
-docker compose up -d --build
+docker compose up -d --build star-rail
+docker compose run --rm star-rail src/deploy-commands.ts
+docker compose logs -f star-rail
 ```
 
-Register the commands on your test server when first setting up the bot or after changing a command definition:
+Replace `star-rail` with `zenless` or `endfield` to operate another bot independently. Plain `docker compose up -d` runs Star Rail. To run all configured bots together, use `docker compose --profile "*" up -d --build`. All services reuse the same production image.
+
+Redeploy commands when the definition changes. To register globally, append `global` to the deployment command. Deployment replaces that application's command list for the selected scope.
+
+## Local development
+
+Install Bun 1.4.5 and Node.js 22.18+ on the 22.x line, 24.11+ on the 24.x line, or 26+ for Vite+. Install the workspace once with `bun install --frozen-lockfile`. Bun runs the bots directly.
 
 ```sh
-docker compose run --rm bot src/deploy-commands.ts
+bun --cwd apps/zenless deploy:commands
+bun --cwd apps/zenless start
+bun run lint
+bun run fmt:check
+bun run typecheck
+bun test
 ```
 
-Follow the logs with `docker compose logs -f bot`. To stop and remove the container, run `docker compose down`.
+The root `bun start` and `bun run deploy:commands` scripts target Star Rail. Use `bun run fmt` to format the workspace. Lint and formatting use the repository's Vite+ CLI and configuration.
 
-## Project structure
+## Layout
 
-- `src/commands/hsr/build.ts` defines the options, cooldown, and response for `/build`.
-- `src/commands/index.ts` holds the command registry shared by the bot and the deployment script. Add new commands here.
-- `src/events/` contains the Discord event handlers that `src/index.ts` registers.
-- `src/prydwen/build.ts` fetches and parses the character guide.
-
-Run `bun run typecheck`, `bun run lint`, and `bun run fmt:check` to check the project.
+- `apps/<game>/src/guide.ts` defines the game's Prydwen parser and embed fields.
+- `packages/prydwen` fetches and parses HTML and defines the guide interface.
+- `packages/discord-bot` handles Discord login, command registration, cooldowns, replies and embed formatting.

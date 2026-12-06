@@ -1,5 +1,15 @@
 **
 !package.json
 !bun.lock
-!src
-!src/**
+!apps
+!apps/*
+!apps/*/package.json
+!apps/*/src
+!apps/*/src/**
+!packages
+!packages/*
+!packages/*/package.json
+!packages/*/src
+!packages/*/src/**
+**/node_modules
+**/.env*
