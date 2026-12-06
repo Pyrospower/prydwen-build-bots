@@ -26,7 +26,9 @@ docker compose run --rm star-rail src/deploy-commands.ts
 docker compose logs -f star-rail
 ```
 
-Replace `star-rail` with `zenless` or `endfield` to operate another bot independently. Plain `docker compose up -d` runs Star Rail. To run all configured bots together, use `docker compose --profile "*" up -d --build`. All services reuse the same production image.
+Replace `star-rail` with `zenless` or `endfield` to operate another bot independently. Plain `docker compose up -d` runs Star Rail. To run all configured bots together, use `docker compose --profile "*" up -d --build`.
+
+Each service builds its own image from the root Dockerfile. For example, `docker compose build endfield` passes `APP=endfield` and tags the result as `prydwen-build-bots/endfield`. The image contains the Endfield app, the two shared packages and their production dependencies.
 
 Redeploy commands when the definition changes. To register globally, append `global` to the deployment command. Deployment replaces that application's command list for the selected scope.
 

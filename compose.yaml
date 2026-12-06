@@ -1,24 +1,31 @@
-x-bot: &bot
-  build: .
-  image: prydwen-build-bots
-  restart: unless-stopped
-
 services:
   star-rail:
-    <<: *bot
-    working_dir: /app/apps/star-rail
+    build:
+      context: .
+      args:
+        APP: star-rail
+    image: prydwen-build-bots/star-rail
+    restart: unless-stopped
     env_file:
       - path: .env
         required: false
       - path: apps/star-rail/.env
         required: false
   zenless:
-    <<: *bot
+    build:
+      context: .
+      args:
+        APP: zenless
+    image: prydwen-build-bots/zenless
+    restart: unless-stopped
     profiles: [zenless]
-    working_dir: /app/apps/zenless
     env_file: apps/zenless/.env
   endfield:
-    <<: *bot
+    build:
+      context: .
+      args:
+        APP: endfield
+    image: prydwen-build-bots/endfield
+    restart: unless-stopped
     profiles: [endfield]
-    working_dir: /app/apps/endfield
     env_file: apps/endfield/.env
