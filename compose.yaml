@@ -1,6 +1,31 @@
 services:
-  bot:
-    build: .
-    image: pompom-builds
-    env_file: .env
+  star-rail:
+    build:
+      context: .
+      args:
+        APP: star-rail
+    image: prydwen-build-bots/star-rail
     restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+      - path: apps/star-rail/.env
+        required: false
+  zenless:
+    build:
+      context: .
+      args:
+        APP: zenless
+    image: prydwen-build-bots/zenless
+    restart: unless-stopped
+    profiles: [zenless]
+    env_file: apps/zenless/.env
+  endfield:
+    build:
+      context: .
+      args:
+        APP: endfield
+    image: prydwen-build-bots/endfield
+    restart: unless-stopped
+    profiles: [endfield]
+    env_file: apps/endfield/.env

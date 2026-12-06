@@ -1,0 +1,13 @@
+{
+  "name": "@prydwen-build-bots/zenless",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "bun src/index.ts",
+    "deploy:commands": "bun src/deploy-commands.ts"
+  },
+  "dependencies": {
+    "@prydwen-build-bots/discord-bot": "workspace:*",
+    "@prydwen-build-bots/prydwen": "workspace:*"
+  }
+}

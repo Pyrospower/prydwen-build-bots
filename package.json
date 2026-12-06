@@ -1,26 +1,24 @@
 {
-  "name": "pompom-builds",
+  "name": "prydwen-build-bots",
   "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "type": "module",
-  "module": "src/index.ts",
   "scripts": {
+    "start": "bun --cwd apps/star-rail start",
+    "deploy:commands": "bun --cwd apps/star-rail deploy:commands",
     "typecheck": "bun check",
-    "lint": "oxlint",
-    "fmt": "oxfmt --write .",
-    "fmt:check": "oxfmt --check .",
-    "start": "bun src/index.ts",
-    "deploy:commands": "bun src/deploy-commands.ts"
-  },
-  "dependencies": {
-    "discord.js": "^14.28.1",
-    "node-html-parser": "^9.0.12"
+    "lint": "vp lint",
+    "fmt": "vp fmt --write .",
+    "fmt:check": "vp fmt --check .",
+    "test": "bun test"
   },
   "devDependencies": {
-    "@types/bun": "latest",
-    "oxfmt": "^0.81.0",
-    "oxlint": "^1.96.0"
+    "@types/bun": "^1.4.5",
+    "typescript": "^7",
+    "vite-plus": "1.9.0"
   },
-  "peerDependencies": {
-    "typescript": "^7"
-  }
+  "packageManager": "bun@1.4.5"
 }
