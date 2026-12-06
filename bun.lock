@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "pompom-builds",
+      "name": "prydwen-build-bots",
       "devDependencies": {
         "@types/bun": "^1.4.5",
         "typescript": "^7",
@@ -11,35 +11,35 @@
       },
     },
     "apps/endfield": {
-      "name": "@build-desk/endfield",
+      "name": "@prydwen-build-bots/endfield",
       "dependencies": {
-        "@build-desk/discord-bot": "workspace:*",
-        "@build-desk/prydwen": "workspace:*",
+        "@prydwen-build-bots/discord-bot": "workspace:*",
+        "@prydwen-build-bots/prydwen": "workspace:*",
       },
     },
     "apps/star-rail": {
-      "name": "@build-desk/star-rail",
+      "name": "@prydwen-build-bots/star-rail",
       "dependencies": {
-        "@build-desk/discord-bot": "workspace:*",
-        "@build-desk/prydwen": "workspace:*",
+        "@prydwen-build-bots/discord-bot": "workspace:*",
+        "@prydwen-build-bots/prydwen": "workspace:*",
       },
     },
     "apps/zenless": {
-      "name": "@build-desk/zenless",
+      "name": "@prydwen-build-bots/zenless",
       "dependencies": {
-        "@build-desk/discord-bot": "workspace:*",
-        "@build-desk/prydwen": "workspace:*",
+        "@prydwen-build-bots/discord-bot": "workspace:*",
+        "@prydwen-build-bots/prydwen": "workspace:*",
       },
     },
     "packages/discord-bot": {
-      "name": "@build-desk/discord-bot",
+      "name": "@prydwen-build-bots/discord-bot",
       "dependencies": {
-        "@build-desk/prydwen": "workspace:*",
+        "@prydwen-build-bots/prydwen": "workspace:*",
         "discord.js": "^14.28.1",
       },
     },
     "packages/prydwen": {
-      "name": "@build-desk/prydwen",
+      "name": "@prydwen-build-bots/prydwen",
       "dependencies": {
         "node-html-parser": "^9.0.12",
       },
@@ -54,15 +54,15 @@
 
     "@blazediff/core": ["@blazediff/core@1.10.0", "", {}, "sha512-AOQff0zgR7cGsZL+4E7hVkmujoPUpm0J9xzWGWZj5wCjd3gmxESXAPfKyuzs93VdpQNFhHlBhfOjrcZ+XTERtQ=="],
 
-    "@build-desk/discord-bot": ["@build-desk/discord-bot@workspace:packages/discord-bot"],
+    "@prydwen-build-bots/discord-bot": ["@prydwen-build-bots/discord-bot@workspace:packages/discord-bot"],
 
-    "@build-desk/endfield": ["@build-desk/endfield@workspace:apps/endfield"],
+    "@prydwen-build-bots/endfield": ["@prydwen-build-bots/endfield@workspace:apps/endfield"],
 
-    "@build-desk/prydwen": ["@build-desk/prydwen@workspace:packages/prydwen"],
+    "@prydwen-build-bots/prydwen": ["@prydwen-build-bots/prydwen@workspace:packages/prydwen"],
 
-    "@build-desk/star-rail": ["@build-desk/star-rail@workspace:apps/star-rail"],
+    "@prydwen-build-bots/star-rail": ["@prydwen-build-bots/star-rail@workspace:apps/star-rail"],
 
-    "@build-desk/zenless": ["@build-desk/zenless@workspace:apps/zenless"],
+    "@prydwen-build-bots/zenless": ["@prydwen-build-bots/zenless@workspace:apps/zenless"],
 
     "@discordjs/builders": ["@discordjs/builders@1.15.0", "", { "dependencies": { "@discordjs/formatters": "^0.6.2", "@discordjs/util": "^1.2.0", "@sapphire/shapeshift": "^4.0.0", "discord-api-types": "^0.38.50", "fast-deep-equal": "^3.1.3", "ts-mixer": "^6.0.4", "tslib": "^2.6.3" } }, "sha512-AifaDWTw6WUDhKBn8E6mwwoyjDAcfsYq+ZE0nKSu1dMH1NLR22D3hGkNx+ctEv8NqHEHdAZnP5REteHDmn1lkA=="],
 

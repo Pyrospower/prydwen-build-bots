@@ -1,5 +1,5 @@
 {
-  "name": "build-desk-bots",
+  "name": "prydwen-build-bots",
   "private": true,
   "workspaces": [
     "apps/*",

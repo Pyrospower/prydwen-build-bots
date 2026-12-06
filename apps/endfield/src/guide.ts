@@ -1,4 +1,4 @@
-import type { GameGuide } from "@build-desk/prydwen";
+import type { GameGuide } from "@prydwen-build-bots/prydwen";
 
 export const guide: GameGuide = {
   title: "Arknights: Endfield",

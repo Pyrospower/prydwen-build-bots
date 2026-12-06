@@ -1,5 +1,5 @@
 {
-  "name": "@build-desk/star-rail",
+  "name": "@prydwen-build-bots/star-rail",
   "private": true,
   "type": "module",
   "scripts": {
@@ -7,7 +7,7 @@
     "deploy:commands": "bun src/deploy-commands.ts"
   },
   "dependencies": {
-    "@build-desk/discord-bot": "workspace:*",
-    "@build-desk/prydwen": "workspace:*"
+    "@prydwen-build-bots/discord-bot": "workspace:*",
+    "@prydwen-build-bots/prydwen": "workspace:*"
   }
 }

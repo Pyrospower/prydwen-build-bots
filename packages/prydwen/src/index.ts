@@ -18,7 +18,7 @@ export interface GameGuide {
 export async function fetchBuild(guide: GameGuide, slug: string) {
   const url = `https://www.prydwen.gg/${guide.path}/characters/${encodeURIComponent(slug)}/`;
   const response = await fetch(url, {
-    headers: { Accept: "text/html", "User-Agent": "BuildDeskBots/1.0" },
+    headers: { Accept: "text/html", "User-Agent": "PrydwenBuildBots/1.0" },
     signal: AbortSignal.timeout(10000),
   });
   if (response.status === 404) return null;

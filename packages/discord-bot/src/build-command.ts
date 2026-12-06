@@ -1,5 +1,5 @@
 import { EmbedBuilder, SlashCommandBuilder, type ChatInputCommandInteraction } from "discord.js";
-import { fetchBuild, type GameGuide } from "@build-desk/prydwen";
+import { fetchBuild, type GameGuide } from "@prydwen-build-bots/prydwen";
 const footerDate = new Intl.DateTimeFormat("fr-FR", {
   timeZone: "Europe/Paris",
   day: "2-digit",

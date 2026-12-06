@@ -1,6 +1,6 @@
 x-bot: &bot
   build: .
-  image: build-desk-bots
+  image: prydwen-build-bots
   restart: unless-stopped
 
 services:

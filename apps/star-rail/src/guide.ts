@@ -1,4 +1,4 @@
-import type { GameGuide, HTMLElement } from "@build-desk/prydwen";
+import type { GameGuide, HTMLElement } from "@prydwen-build-bots/prydwen";
 
 // Prydwen's --hsr-element-* profile colors.
 const elementColors: Record<string, number | undefined> = {

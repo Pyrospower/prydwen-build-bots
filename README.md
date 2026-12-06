@@ -1,4 +1,4 @@
-# Build Desk Bots
+# Prydwen Build Bots
 
 Three independent Discord bots, each with its own `/build character:…` command and Discord application. Pom-Pom's Build Desk continues to serve Honkai: Star Rail.
 

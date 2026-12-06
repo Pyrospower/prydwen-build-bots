@@ -1,5 +1,5 @@
 import { Client, Events, GatewayIntentBits, REST, Routes } from "discord.js";
-import type { GameGuide } from "@build-desk/prydwen";
+import type { GameGuide } from "@prydwen-build-bots/prydwen";
 import { buildCommand } from "./build-command";
 import { botToken, requiredEnv } from "./config";
 import { onInteraction } from "./interaction-create";
