@@ -29,3 +29,12 @@ services:
     restart: unless-stopped
     profiles: [endfield]
     env_file: apps/endfield/.env
+  silver-palace:
+    build:
+      context: .
+      args:
+        APP: silver-palace
+    image: prydwen-build-bots/silver-palace
+    restart: unless-stopped
+    profiles: [silver-palace]
+    env_file: apps/silver-palace/.env

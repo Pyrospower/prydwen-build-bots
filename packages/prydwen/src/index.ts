@@ -8,15 +8,17 @@ export interface Build {
   fields: { name: string; value: string }[];
 }
 export interface GameGuide {
-  path: "star-rail" | "zenless" | "arknights-endfield";
+  path: "star-rail" | "zenless" | "arknights-endfield" | "silver-palace";
   title: string;
   example: string;
   fragment?: string;
+  aliases?: ReadonlyMap<string, string>;
   parse(page: HTMLElement): Build | null;
 }
 
 export async function fetchBuild(guide: GameGuide, slug: string) {
-  const url = `https://www.prydwen.gg/${guide.path}/characters/${encodeURIComponent(slug)}/`;
+  const character = guide.aliases?.get(slug) ?? slug;
+  const url = `https://www.prydwen.gg/${guide.path}/characters/${encodeURIComponent(character)}/`;
   const response = await fetch(url, {
     headers: { Accept: "text/html", "User-Agent": "PrydwenBuildBots/1.0" },
     signal: AbortSignal.timeout(10000),
