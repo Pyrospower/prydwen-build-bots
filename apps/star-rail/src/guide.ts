@@ -74,10 +74,12 @@ export const guide: GameGuide = {
       fields.push({
         name: "Endgame Stat Targets",
         value: endgame
-          .map(
-            ({ label, value, note }) =>
-              `**${label}** · ${value}${note && note.length <= 80 ? " · " + note : ""}`,
-          )
+          .map(({ label, value, note }) => {
+            if (value === "—" && note) {
+              return `**${label}** · ${note.length <= 80 ? note : "See the guide for details"}`;
+            }
+            return `**${label}** · ${value}${note && note.length <= 80 ? " · " + note : ""}`;
+          })
           .join("\n"),
       });
     }

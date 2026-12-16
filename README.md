@@ -1,14 +1,17 @@
 # Prydwen Build Bots
 
-Three independent Discord bots, each with its own `/build character:…` command and Discord application. Pom-Pom's Build Desk continues to serve Honkai: Star Rail.
+Four independent Discord bots, each with its own `/build character:…` command and Discord application. Pom-Pom's Build Desk continues to serve Honkai: Star Rail.
 
-| App         | Example character | Build                                             |
-| ----------- | ----------------- | ------------------------------------------------- |
-| `star-rail` | `aha`             | Relics, ornaments, main stats and endgame targets |
-| `zenless`   | `miyabi`          | W-Engine, Drive Discs, stats and build variants   |
-| `endfield`  | `laevatain`       | Weapon, gear pieces and skill priority            |
+| App             | Example character | Build                                                                                       |
+| --------------- | ----------------- | ------------------------------------------------------------------------------------------- |
+| `star-rail`     | `aha`             | Relics, ornaments, main stats and endgame targets                                           |
+| `zenless`       | `miyabi`          | W-Engine, Drive Discs, stats and build variants                                             |
+| `endfield`      | `laevatain`       | Weapon, gear pieces and skill priority                                                      |
+| `silver-palace` | `gratia`          | Motive, Implement set, Epiphany, Catalysts, stat and skill priorities, and recommended team |
 
 Use the character slug from the game's Prydwen guide if the display name differs.
+
+For Silver Palace, both `Cinderella` and `ashley` open the same guide. The bot reads Prydwen's build summary on demand and includes the top Motive's refinement when the ranking matches. It skips missing team recommendations and reports when Prydwen marks a build as unpublished.
 
 ## Configure a bot
 
@@ -26,7 +29,7 @@ docker compose run --rm star-rail src/deploy-commands.ts
 docker compose logs -f star-rail
 ```
 
-Replace `star-rail` with `zenless` or `endfield` to operate another bot independently. Plain `docker compose up -d` runs Star Rail. To run all configured bots together, use `docker compose --profile "*" up -d --build`.
+Replace `star-rail` with `zenless`, `endfield` or `silver-palace` to operate another bot independently. Plain `docker compose up -d` runs Star Rail. Once all four apps have an `.env` file, use `docker compose --profile "*" up -d --build` to run them together.
 
 Each service builds its own image from the root Dockerfile. For example, `docker compose build endfield` passes `APP=endfield` and tags the result as `prydwen-build-bots/endfield`. The image contains the Endfield app, the two shared packages and their production dependencies.
 

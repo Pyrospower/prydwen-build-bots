@@ -40,11 +40,20 @@ export const guide: GameGuide = {
         });
       }
     }
-    const targets = page
-      .querySelector(".endgame-stats ul")
-      ?.querySelectorAll(":scope > li > p")
-      .map((p) => p.text.trim());
-    if (targets?.length) fields.push({ name: "Endgame Stat Targets", value: targets.join("\n") });
+    // Keep alternatives and their separators, skipping nested explanatory lists.
+    const firstList = page.querySelector(".endgame-stats ul");
+    if (firstList?.parentNode) {
+      const blocks = firstList.parentNode.children;
+      const lastList = blocks.findLastIndex((block) => block.rawTagName === "ul");
+      const targets = blocks
+        .slice(blocks.indexOf(firstList), lastList + 1)
+        .flatMap((block) => {
+          if (block.rawTagName === "p") return [block.text.trim()];
+          return block.querySelectorAll(":scope > li > p").map((p) => p.text.trim());
+        })
+        .filter(Boolean);
+      if (targets.length) fields.push({ name: "Endgame Stat Targets", value: targets.join("\n") });
+    }
     return { name, portrait: portrait?.getAttribute("src"), fields };
   },
 };
